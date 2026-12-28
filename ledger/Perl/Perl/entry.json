@@ -1,0 +1,14 @@
+{
+ "date": "2026-12-29",
+ "floors": [
+  "5.40.2"
+ ],
+ "ids": [
+  "CVE-2024-56406"
+ ],
+ "lang": "Perl",
+ "name": "Perl",
+ "status": "version-check",
+ "time": 1798500481,
+ "version": "5.40.2"
+}
