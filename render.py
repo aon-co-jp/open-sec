@@ -24,6 +24,9 @@ def data_rows(agg,search,verified):
         app=packages.get(name,{}) if lang=='Rust' else {}
         severity=max([priority]+[i['severity'] for i in app.get('issues',{}).values()])
         fixed=verified.get(name,0) if new else 0
+        if not guard and ledger.floors(floor):
+            try: guard=ledger.slug(name)
+            except ValueError: pass
         result.append(dict(name=name,lang=lang,kind=kind,issue=issue,old=old,refs=refs,floor=floor,new=new,guard=guard,level=severity,count=app.get('count'),fixed=fixed))
     known=set()
     for line in (ROOT/'catalog.txt').read_text(encoding='utf-8-sig').splitlines():
@@ -73,14 +76,18 @@ def detail(r,first):
         return '<section><div class="tag">'+duo(label)+'</div><h3>'+title+'</h3>'+''.join('<div class="value"><b>'+duo(k)+'</b>'+duo(v)+'</div>' for k,v in zip(tags,values))+'</section>'
     old=box('対応前 · 上流版/Original upstream',name,r['old'])
     if r['new']:
-        new=box('独自版 · 限定実装/Independent adapter',esc(prefix(r['name'])),r['new'])
+        new=box('独自版 · 限定実装/Independent adapter',esc(ledger.slug(r['name'])),r['new'])
     elif r['guard']:
         new=box('生成済み · 版検査/Generated version check',esc(r['guard']),['同一系列の版番号を修正の下限と比較。/Compare a version on the same branch against the fix floor.','下限前後の自動試験を実施。/Tests cover version boundaries.','製品本体の修正や互換実装は含まない。/Does not patch or replace the product.'])
     else:
         new=box('独自版の状況/Adapter status',duo('未対応/Pending'),['検証した独自版はありません。/No verified adapter available.','上流の修正版を確認できます。/Use upstream release guidance.','導入済みの版と設定の確認が必要です。/Check installed versions and configuration.'])
     links=''.join('<a href="'+esc(url)+'" rel="noreferrer">'+esc(key)+' ↗</a>' for key,url in r['refs'].items())
-    if ledger.VERSION.fullmatch((r.get('floor') or '').strip().lstrip('v')) and (r['fixed'] or r['guard']):
-        try: links+='<a href="'+esc(ledger.url(ledger.slug(r['lang']),ledger.slug(r['name'])))+'" rel="noreferrer">GitHub ledger ↗</a>'
+    if ledger.floors(r.get('floor')):
+        try:
+            lg,nm=ledger.slug(r['lang']),ledger.slug(r['name'])
+            links+='<a href="'+esc(ledger.url(lg,nm))+'" rel="noreferrer">GitHub ↗</a>'
+            links+=''.join('<a href="'+esc(ledger.raw(lg,nm,f))+'" download rel="noreferrer">'+bi('ダウンロード ','Download ')+f+'</a>' for f in ('check.py','rule.json'))
+            links+='<a href="'+esc(ledger.ZIP)+'" rel="noreferrer">'+bi('全体 ZIP','Whole ZIP')+'</a>'
         except ValueError: pass
     version=esc(r['floor']) if r['floor'] not in ('','—') else duo('通知で確認/See advisory')
     checked=(duo('独自版の確認日/Adapter checked')+' '+date(r['fixed'])+' JST') if r['fixed'] else ''
