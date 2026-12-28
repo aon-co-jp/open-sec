@@ -54,9 +54,19 @@ class Entries(unittest.TestCase):
 class Page(unittest.TestCase):
     def test_sort_by_language_and_github_link(self):
         html=render.render(AGG,dict(time=1767000000,rows=[]),{'lettre':1767225600})
+        for key in ('lang','fw','ai','lib','priority','abc','category','done','recent'): self.assertIn('id="'+key+'"',html)
         self.assertIn('id="lang"',html)
         self.assertIn('--langs:',html)
         self.assertIn('https://github.com/aon-co-jp/open-sec/tree/main/ledger/Rust/lettre',html)
         self.assertIn('https://raw.githubusercontent.com/aon-co-jp/open-sec/main/ledger/Rust/lettre/check.py',html)
         self.assertIn('archive/refs/heads/main.zip',html)
 if __name__=='__main__': unittest.main()
+
+class Kinds(unittest.TestCase):
+    def test_ai_library_and_framework_order(self):
+        rows=render.ranks(render.data_rows(AGG,dict(time=1767000000,rows=[dict(name='numpy',lang='Python',id='GHSA-aaaa-bbbb-cccc',floor='1.26.4',affected='< 1.26.4')]),{}))
+        by={r['name']:r for r in rows}
+        self.assertEqual(by['numpy']['kind'],'AI Library')
+        self.assertEqual(by['numpy']['ai'],0)                       # AI libraries first in the AI sort
+        self.assertLess(by['Laravel']['fw'],by['requests']['fw'])   # frameworks before plain libraries
+        self.assertLess(by['requests']['lib'],by['PHP']['lib'])     # libraries before language runtimes
