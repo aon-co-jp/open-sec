@@ -1,0 +1,14 @@
+{
+ "date": "2026-12-29",
+ "floors": [
+  "0.39.0"
+ ],
+ "ids": [
+  "RUSTSEC-2026-0459"
+ ],
+ "lang": "Rust",
+ "name": "libsqlite3-sys",
+ "status": "version-check",
+ "time": 1798500481,
+ "version": "0.39.0"
+}
