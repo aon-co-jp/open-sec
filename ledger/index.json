@@ -1,0 +1,243 @@
+[
+ {
+  "name": "Perl",
+  "lang": "Perl",
+  "version": "5.40.2",
+  "floors": [
+   "5.40.2"
+  ],
+  "date": "2026-12-29",
+  "time": 1798500481,
+  "status": "version-check",
+  "path": "ledger/Perl/Perl"
+ },
+ {
+  "name": "Guzzle",
+  "lang": "PHP",
+  "version": "7.4.5",
+  "floors": [
+   "7.4.5"
+  ],
+  "date": "2026-12-29",
+  "time": 1798500481,
+  "status": "version-check",
+  "path": "ledger/PHP/Guzzle"
+ },
+ {
+  "name": "Laravel",
+  "lang": "PHP",
+  "version": "12.1.1",
+  "floors": [
+   "12.1.1"
+  ],
+  "date": "2026-12-29",
+  "time": 1798500481,
+  "status": "version-check",
+  "path": "ledger/PHP/Laravel"
+ },
+ {
+  "name": "PHP",
+  "lang": "PHP",
+  "version": "8.3.19",
+  "floors": [
+   "8.3.19"
+  ],
+  "date": "2026-12-29",
+  "time": 1798500481,
+  "status": "version-check",
+  "path": "ledger/PHP/PHP"
+ },
+ {
+  "name": "Django",
+  "lang": "Python",
+  "version": "5.2.8",
+  "floors": [
+   "5.2.8"
+  ],
+  "date": "2026-12-29",
+  "time": 1798500481,
+  "status": "version-check",
+  "path": "ledger/Python/Django"
+ },
+ {
+  "name": "Python",
+  "lang": "Python",
+  "version": "3.13.4",
+  "floors": [
+   "3.13.4"
+  ],
+  "date": "2026-12-29",
+  "time": 1798500481,
+  "status": "version-check",
+  "path": "ledger/Python/Python"
+ },
+ {
+  "name": "requests",
+  "lang": "Python",
+  "version": "2.32.4",
+  "floors": [
+   "2.32.4"
+  ],
+  "date": "2026-12-29",
+  "time": 1798500481,
+  "status": "version-check",
+  "path": "ledger/Python/requests"
+ },
+ {
+  "name": "URI",
+  "lang": "Ruby",
+  "version": "1.0.4",
+  "floors": [
+   "1.0.4"
+  ],
+  "date": "2026-12-29",
+  "time": 1798500481,
+  "status": "version-check",
+  "path": "ledger/Ruby/URI"
+ },
+ {
+  "name": "axum-core",
+  "lang": "Rust",
+  "version": "0.2.8",
+  "floors": [
+   "0.2.8"
+  ],
+  "date": "2026-12-29",
+  "time": 1798500481,
+  "status": "version-check",
+  "path": "ledger/Rust/axum-core"
+ },
+ {
+  "name": "bytes",
+  "lang": "Rust",
+  "version": "1.11.1",
+  "floors": [
+   "1.11.1"
+  ],
+  "date": "2026-12-29",
+  "time": 1798500481,
+  "status": "version-check",
+  "path": "ledger/Rust/bytes"
+ },
+ {
+  "name": "cookie",
+  "lang": "Rust",
+  "version": "0.18.3",
+  "floors": [
+   "0.18.3"
+  ],
+  "date": "2026-12-29",
+  "time": 1798500481,
+  "status": "version-check",
+  "path": "ledger/Rust/cookie"
+ },
+ {
+  "name": "curve25519-dalek",
+  "lang": "Rust",
+  "version": "5.1.0",
+  "floors": [
+   "5.1.0"
+  ],
+  "date": "2026-12-29",
+  "time": 1798500481,
+  "status": "version-check",
+  "path": "ledger/Rust/curve25519-dalek"
+ },
+ {
+  "name": "lettre",
+  "lang": "Rust",
+  "version": "0.11.26",
+  "floors": [
+   "0.11.26"
+  ],
+  "date": "2026-12-29",
+  "time": 1798500481,
+  "status": "version-check",
+  "path": "ledger/Rust/lettre"
+ },
+ {
+  "name": "libsqlite3-sys",
+  "lang": "Rust",
+  "version": "0.39.0",
+  "floors": [
+   "0.39.0"
+  ],
+  "date": "2026-12-29",
+  "time": 1798500481,
+  "status": "version-check",
+  "path": "ledger/Rust/libsqlite3-sys"
+ },
+ {
+  "name": "lz4_flex",
+  "lang": "Rust",
+  "version": "0.11.6, 0.12.1",
+  "floors": [
+   "0.11.6",
+   "0.12.1"
+  ],
+  "date": "2026-12-29",
+  "time": 1798500481,
+  "status": "version-check",
+  "path": "ledger/Rust/lz4_flex"
+ },
+ {
+  "name": "p521",
+  "lang": "Rust",
+  "version": "0.14.1",
+  "floors": [
+   "0.14.1"
+  ],
+  "date": "2026-12-29",
+  "time": 1798500481,
+  "status": "version-check",
+  "path": "ledger/Rust/p521"
+ },
+ {
+  "name": "Rust",
+  "lang": "Rust",
+  "version": "1.77.2",
+  "floors": [
+   "1.77.2"
+  ],
+  "date": "2026-12-29",
+  "time": 1798500481,
+  "status": "version-check",
+  "path": "ledger/Rust/Rust"
+ },
+ {
+  "name": "serde_json",
+  "lang": "Rust",
+  "version": "1.0.157",
+  "floors": [
+   "1.0.157"
+  ],
+  "date": "2026-12-29",
+  "time": 1798500481,
+  "status": "version-check",
+  "path": "ledger/Rust/serde_json"
+ },
+ {
+  "name": "url",
+  "lang": "Rust",
+  "version": "2.5.9",
+  "floors": [
+   "2.5.9"
+  ],
+  "date": "2026-12-29",
+  "time": 1798500481,
+  "status": "version-check",
+  "path": "ledger/Rust/url"
+ },
+ {
+  "name": "zbus",
+  "lang": "Rust",
+  "version": "6.9.0",
+  "floors": [
+   "6.9.0"
+  ],
+  "date": "2026-12-29",
+  "time": 1798500481,
+  "status": "version-check",
+  "path": "ledger/Rust/zbus"
+ }
+]
