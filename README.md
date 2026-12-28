@@ -27,3 +27,6 @@ Python 3.11+ (`tomllib`). 25 local tests pass on Windows. If no aruaru-search is
 
 ## Storage change (2026-12-28) / 保存先の変更
 Standard store: **aruaru-db** (MongoDB/Snowflake/CockroachDB-compatible), reached with a plain PostgreSQL client (`psycopg2` or `psycopg`), `ARUARU_DB_URL` (default `host=127.0.0.1 port=5433 dbname=app`). A write is one `INSERT ... ON CONFLICT (key) DO UPDATE ... EXCLUDED` (aruaru-db supports it on the first column). `COLLECT_DB=mongo` = MongoDB via `pymongo` (`MONGODB_URI`, `MONGODB_DB`); `COLLECT_DB=none` or empty `ARUARU_DB_URL` = spool only. Honest limit: tested with SQLite and fake clients only, never against a real aruaru-db or MongoDB.
+
+## Resolved-item ledger and automatic debug (2026-12-29)
+`ledger.py` records resolved items at `ledger/<language>/<name>/` (names without an R/r prefix), writes the fixed version and date to entry.json and uses `<name> <version> (<date>)` as the commit message: `python3 ledger.py public.json research.json verified.json . --commit` (it never pushes). The page has "By language" and "By date" sorts and links to the GitHub ledger. `python3 autodebug.py` runs the tests, reproduces each failure and logs it to `debug-log.jsonl` (it never edits code). Python 3.11+.

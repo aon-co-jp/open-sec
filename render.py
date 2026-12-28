@@ -3,6 +3,7 @@ from html import escape as esc
 from datetime import datetime, timezone, timedelta
 import json,re,sys,time
 from guards import prefix
+import ledger
 ROOT=Path(__file__).resolve().parent
 JST=timezone(timedelta(hours=9))
 def date(n):
@@ -54,13 +55,13 @@ def ranks(rows):
         n=r['count'] or 0
         return (-(n>0),-((r['level']>=3)), -n,-r['level'],r['name'].lower())
     sorters={'priority':urgent,'alpha':lambda r:r['name'].casefold(),'category':lambda r:(r['kind'],r['lang'],r['name'].casefold()),
-             'done':lambda r:(not r['fixed'],not r['guard'],urgent(r)),'recent':lambda r:(-r['fixed'],urgent(r))}
+             'langs':lambda r:(r['lang'].casefold(),r['name'].casefold()),'done':lambda r:(not r['fixed'],not r['guard'],urgent(r)),'recent':lambda r:(-r['fixed'],urgent(r))}
     for key,fn in sorters.items():
         for i,r in enumerate(sorted(rows,key=fn)):r[key]=i
     return sorted(rows,key=urgent)
 
 def detail(r,first):
-    style=';'.join('--'+k+':'+str(r[k]) for k in ['priority','category','alpha','done','recent'])
+    style=';'.join('--'+k+':'+str(r[k]) for k in ['priority','category','alpha','langs','done','recent'])
     name=esc(r['name'])
     status=duo('対応済み · 独自版/Adapter tested') if r['fixed'] else duo('版検査のみ/Version check') if r['guard'] else duo('要対応/Open')
     level=r['level']
@@ -78,6 +79,9 @@ def detail(r,first):
     else:
         new=box('独自版の状況/Adapter status',duo('未対応/Pending'),['検証した独自版はありません。/No verified adapter available.','上流の修正版を確認できます。/Use upstream release guidance.','導入済みの版と設定の確認が必要です。/Check installed versions and configuration.'])
     links=''.join('<a href="'+esc(url)+'" rel="noreferrer">'+esc(key)+' ↗</a>' for key,url in r['refs'].items())
+    if ledger.VERSION.fullmatch((r.get('floor') or '').strip().lstrip('v')) and (r['fixed'] or r['guard']):
+        try: links+='<a href="'+esc(ledger.url(ledger.slug(r['lang']),ledger.slug(r['name'])))+'" rel="noreferrer">GitHub ledger ↗</a>'
+        except ValueError: pass
     version=esc(r['floor']) if r['floor'] not in ('','—') else duo('通知で確認/See advisory')
     checked=(duo('独自版の確認日/Adapter checked')+' '+date(r['fixed'])+' JST') if r['fixed'] else ''
     opened=' open' if first else ''
@@ -86,7 +90,7 @@ def detail(r,first):
 def render(agg,search,verified):
     rows=ranks(data_rows(agg,search,verified))
     metrics=[('所有リポジトリの確認/Repositories checked',str(agg['scanned'])+' / '+str(agg['expected'])),('依存監査を行ったロックファイル/Lockfiles audited',agg['locks']),('独自版の試験合格/Adapters tested',sum(bool(r['fixed']) for r in rows))]
-    modes=[('priority','緊急度・需要順/Priority'),('abc','ABC順/A–Z'),('category','カテゴリー順/Category'),('done','対応済み順/Completed'),('recent','最近対応済み順/Recently tested')]
+    modes=[('priority','緊急度・需要順/Priority'),('abc','ABC順/A–Z'),('lang','言語別/By language'),('category','カテゴリー順/Category'),('done','対応済み順/Completed'),('recent','日付順/By date')]
     title=bi('脆弱性一覧','Vulnerability register')
     total=len(rows)
     stats=''.join('<div><small>'+duo(label)+'</small><b>'+str(n)+'</b></div>' for label,n in metrics)

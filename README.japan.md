@@ -27,3 +27,6 @@ Python 3.11 以上(`tomllib`)。Windows のローカル試験25件が合格し�
 
 ## 保存先の変更(2026-12-28)
 標準の保存先は **aruaru-db**(MongoDB・Snowflake・CockroachDB 互換)。普通の PostgreSQL クライアント(`psycopg2` か `psycopg`)で `ARUARU_DB_URL`(既定 `host=127.0.0.1 port=5433 dbname=app`)につなぐ。書き込みは `INSERT ... ON CONFLICT (key) DO UPDATE ... EXCLUDED` の1文(aruaru-db は先頭の列で対応)。`COLLECT_DB=mongo` で MongoDB(`pymongo`、`MONGODB_URI`・`MONGODB_DB`)、`COLLECT_DB=none` か `ARUARU_DB_URL` を空にすると書き置きファイルのみ。正直な限界: SQLite と疑似クライアントでのみ試験、本物の aruaru-db・MongoDB では未確認。
+
+## 解決済みの台帳・自動デバッグ(2026-12-29)
+`ledger.py` は解決済みの項目を `ledger/<言語>/<名前>/` に記録します(R/r を付けない名前)。修正版の番号と日付を entry.json に書き、コミットメッセージを `<名前> <版> (<日付>)` にします。`python3 ledger.py public.json research.json verified.json . --commit`(push はしません)。ページには「言語別」と「日付順」の並べ替えと、GitHub の ledger へのリンクがあります。`python3 autodebug.py` は試験を実行し、失敗を再現して `debug-log.jsonl` に記録します(コードは自動では書き換えません)。Python 3.11 以上。

@@ -1,0 +1,10 @@
+# DIGEST — open-sec (2026-12-29)
+**日本語**: 公開済みのソース(GitHub aon-co-jp/open-sec、最終 push 済みコミットは 9e7e13a)に、このPCで次を追加(ローカルのコミットのみ、push と VPS 配備は未実施):
+- `ledger.py`: 解決済みの項目を `ledger/<言語>/<名前>/` に記録(**R/r を付けない名前**)。修正版の番号と日付を entry.json に書き、コミットメッセージを `<名前> <版> (<日付>)` にする。`ledger/index.json` は言語・ABC 順。`python3 ledger.py public.json research.json verified.json . --commit`。
+- `render.py`: 並べ替えに「言語別」を追加、「日付順」(対応確認日)、ABC 順は従来どおり。解決済みの行から GitHub の ledger へリンク。
+- `autodebug.py`: 試験を実行し、失敗したら同じ試験を再実行して再現を確認し、`debug-log.jsonl` に記録(コードは自動では書き換えない。原因の修正はこのログを読んだ人か AI が行う)。
+- 既存: research.py(Google ニュース RSS・GitHub Advisory・RustSec など)、aggregate.py、render.py、systemd timer、collect.py、guards.py(R/r 付きの私的な版確認プロジェクト)。
+**試験**: Python 3.11 以上で `python3 autodebug.py`(全4モジュール合格、Python 3.13)。このPCの Linux 仮想環境は 3.10 のため test_open_sec は動かない(tomllib)。
+**未了**: push(認証は利用者)、VPS 配備と easy-web.tokyo/open-sec への反映(明示指示のあと、render.py は ledger.py も同じ場所に置く)、ledger の定期実行 unit、実データでの `--commit` の試運転、Google 検索の応答形式の変化への追従。
+**English**: On top of the published source (GitHub aon-co-jp/open-sec; last pushed commit 9e7e13a) this PC adds, as a local commit only (not pushed or deployed): `ledger.py` (resolved items recorded at `ledger/<language>/<name>/` with **no R/r prefix**; fixed version + date in entry.json and commit message `<name> <version> (<date>)`; `ledger/index.json` in language/A–Z order), `render.py` (new "By language" sort, "By date", A–Z kept; GitHub ledger link on resolved rows), `autodebug.py` (runs the tests, re-runs each failure to confirm reproduction, logs to `debug-log.jsonl`; it never edits code — a person or AI fixes the cause from the log). Tests: all 4 modules pass on Python 3.13 (needs 3.11+). Open: push (user's credentials), VPS deploy and publishing to easy-web.tokyo/open-sec (explicit go-ahead; copy ledger.py next to render.py), a timer for the ledger, a dry run of `--commit` on real data, tracking changes in Google result formats.
+**再開 / Resume**: 「F:\sandbox で再開して」→ `F:\sandbox\HANDOFF28.japan.md` の末尾。
