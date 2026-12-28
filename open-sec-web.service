@@ -1,0 +1,16 @@
+[Unit]
+Description=Open Sec public register
+After=local-fs.target
+[Service]
+ExecStart=/usr/local/bin/ows-static 8219 /var/lib/open-sec-public
+Restart=always
+RestartSec=4
+DynamicUser=yes
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
+IPAddressAllow=localhost
+IPAddressDeny=any
+[Install]
+WantedBy=multi-user.target

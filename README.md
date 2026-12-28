@@ -1,0 +1,29 @@
+# open-sec
+
+A public register of security advisories for languages, frameworks and libraries, plus small generated version-check projects. Bilingual (Japanese / English) pages are produced by `render.py`.
+
+## Parts
+- `catalog.txt`, `platforms.txt`: declarative rows (name, minimum safe version, advisory, summary, role, benefit, limitation).
+- `guards.py`: generates a bounded set of private version-check projects from the catalog (`R`/`r` + name; invalid names are rejected).
+- `research.py`: queries public HTML and RSS only. It never imports, builds or follows links from results.
+- `scan_owned.py`: inventories the default branch of repositories you own by reading git blobs. It never checks out or runs repository content.
+- `aggregate.py`: maps CVSS 3.x vectors to a 1-4 severity bucket (4 = critical) and groups RustSec alerts per package.
+- `render.py`, `pages/`, `*.service`, `*.timer`: static pages and systemd units.
+- `aruaru_search.py`, `aruaru_store.py`, `collect.py`: automatic collection of facts and fixes through aruaru-search (below).
+
+## Collecting information and fixes with aruaru-search
+On by default: it uses the local server at `http://127.0.0.1:4610/aruaru_search.Search/Search`. Set `ARUARU_SEARCH_URL` to use another one, or set it empty to turn this off. Run:
+
+    ARUARU_SEARCH_URL=http://127.0.0.1:4610/aruaru_search.Search/Search python3 collect.py --limit 4
+
+For each advisory id in `platforms.txt` it asks three questions (facts, fix in English, fix in Japanese) and saves the hits with the query and time. Results are saved into aruaru-db (PostgreSQL wire, default `127.0.0.1:5433`, table `open_sec_collected`, columns `key`, `data`, `saved_at`; set the connection with `ARUARU_DB_URL` or the usual `PG*` variables, empty = no database). If aruaru-db cannot be reached, records wait in `collected.spool.jsonl` and are written on the next run. Requests are 3 s apart and the client rests for 20 minutes after any failure. Only https links are kept, control characters are stripped, and no link is ever opened. The same id is not searched again for 7 days.
+
+Honest limits: tested against a fake local server only. The field names of the real aruaru-search response were not verified (several common names are accepted), and the 0.2.0 Linux binary could not be started on the development machine (it needs glibc 2.38+). The saved records are not shown by `render.py` yet. The SQL was checked against SQLite through an adapter, not against a real aruaru-db.
+
+## Tests
+    python3 -m unittest -q test_open_sec test_collect test_store
+
+Python 3.11+ (`tomllib`). 25 local tests pass on Windows. If no aruaru-search is listening, the first request fails and the client rests for 20 minutes.
+
+## Storage change (2026-12-28) / 保存先の変更
+Standard store: **aruaru-db** (MongoDB/Snowflake/CockroachDB-compatible), reached with a plain PostgreSQL client (`psycopg2` or `psycopg`), `ARUARU_DB_URL` (default `host=127.0.0.1 port=5433 dbname=app`). A write is one `INSERT ... ON CONFLICT (key) DO UPDATE ... EXCLUDED` (aruaru-db supports it on the first column). `COLLECT_DB=mongo` = MongoDB via `pymongo` (`MONGODB_URI`, `MONGODB_DB`); `COLLECT_DB=none` or empty `ARUARU_DB_URL` = spool only. Honest limit: tested with SQLite and fake clients only, never against a real aruaru-db or MongoDB.

@@ -1,0 +1,13 @@
+[Unit]
+Description=Render the current bilingual Open Sec page
+After=open-sec-research.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -B /usr/local/lib/open-sec/render.py /var/lib/open-sec-input/public.json /var/lib/open-sec-research/research.json /var/lib/open-sec-input/verified.json /var/lib/open-sec-public/index.html
+ProtectSystem=strict
+ReadWritePaths=/var/lib/open-sec-public
+ProtectHome=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+NoNewPrivileges=yes
+MemoryMax=128M
