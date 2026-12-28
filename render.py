@@ -12,7 +12,7 @@ def bi(ja,en):
     return '<span class="ja" lang="ja">'+esc(ja)+'</span><span class="en" lang="en">'+esc(en)+'</span>'
 def duo(s): return bi(*s.split('/',1))
 AI_NAMES=set('numpy scipy pandas scikit-learn sklearn tensorflow keras torch pytorch transformers tokenizers safetensors onnx onnxruntime xgboost lightgbm catboost jax jaxlib langchain llama-index llama-cpp-python openai anthropic huggingface-hub diffusers accelerate peft datasets sentencepiece tiktoken vllm gradio mlflow ray candle-core tch burn ndarray linfa smartcore llama_cpp'.split())
-KINDS={'AI Library':'AIライブラリ','Library':'ライブラリ','Language':'言語本体','Framework':'フレームワーク','Tool':'開発環境'}
+KINDS={'AI Library':'AIライブラリ','Library':'ライブラリ','Language':'言語本体','Framework':'フレームワーク','Tool':'開発環境','Command':'Linuxコマンド','Shell':'シェル','Database':'データベース'}
 LEVELS=['未評価/Unrated','低/Low','中/Moderate','高/High','緊急/Critical']
 def reference(ident):
     if ident.startswith('RUSTSEC-'):return 'https://rustsec.org/advisories/'+ident+'.html'
@@ -63,13 +63,15 @@ def ranks(rows):
              'langs':lambda r:(r['lang'].casefold(),r['name'].casefold()),
              'fw':lambda r:(r['kind']!='Framework',r['lang'].casefold(),r['name'].casefold()),
              'ai':lambda r:(r['kind']!='AI Library',r['lang'].casefold(),r['name'].casefold()),
+             'db':lambda r:(r['kind']!='Database',r['lang'].casefold(),r['name'].casefold()),
+             'cmd':lambda r:(r['kind'] not in('Command','Shell'),r['kind']=='Command',r['lang'].casefold(),r['name'].casefold()),
              'lib':lambda r:(r['kind'] not in('Library','AI Library'),r['kind']=='AI Library',r['lang'].casefold(),r['name'].casefold()),'done':lambda r:(not r['fixed'],not r['guard'],urgent(r)),'recent':lambda r:(-r['fixed'],urgent(r))}
     for key,fn in sorters.items():
         for i,r in enumerate(sorted(rows,key=fn)):r[key]=i
     return sorted(rows,key=urgent)
 
 def detail(r,first):
-    style=';'.join('--'+k+':'+str(r[k]) for k in ['priority','category','alpha','langs','fw','ai','lib','done','recent'])
+    style=';'.join('--'+k+':'+str(r[k]) for k in ['priority','category','alpha','langs','fw','ai','cmd','db','lib','done','recent'])
     name=esc(r['name'])
     status=duo('対応済み · 独自版/Adapter tested') if r['fixed'] else duo('版検査のみ/Version check') if r['guard'] else duo('要対応/Open')
     level=r['level']
@@ -102,7 +104,7 @@ def detail(r,first):
 def render(agg,search,verified):
     rows=ranks(data_rows(agg,search,verified))
     metrics=[('所有リポジトリの確認/Repositories checked',str(agg['scanned'])+' / '+str(agg['expected'])),('依存監査を行ったロックファイル/Lockfiles audited',agg['locks']),('独自版の試験合格/Adapters tested',sum(bool(r['fixed']) for r in rows))]
-    modes=[('lang','言語別/By language'),('fw','フレームワーク別/Frameworks'),('ai','AIライブラリ/AI libraries'),('lib','ライブラリ/Libraries'),('priority','緊急度・需要順/Priority'),('abc','ABC順/A–Z'),('category','カテゴリー順/Category'),('done','対応済み順/Completed'),('recent','最近対応済み順/Recently tested')]
+    modes=[('lang','言語別/By language'),('fw','フレームワーク別/Frameworks'),('ai','AIライブラリ/AI libraries'),('cmd','Linuxコマンド・シェル/Linux commands &amp; shells'),('db','データベース/Databases'),('lib','ライブラリ/Libraries'),('priority','緊急度・需要順/Priority'),('abc','ABC順/A–Z'),('category','カテゴリー順/Category'),('done','対応済み順/Completed'),('recent','最近対応済み順/Recently tested')]
     title=bi('脆弱性一覧','Vulnerability register')
     total=len(rows)
     stats=''.join('<div><small>'+duo(label)+'</small><b>'+str(n)+'</b></div>' for label,n in metrics)

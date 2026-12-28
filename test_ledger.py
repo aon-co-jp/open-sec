@@ -54,7 +54,7 @@ class Entries(unittest.TestCase):
 class Page(unittest.TestCase):
     def test_sort_by_language_and_github_link(self):
         html=render.render(AGG,dict(time=1767000000,rows=[]),{'lettre':1767225600})
-        for key in ('lang','fw','ai','lib','priority','abc','category','done','recent'): self.assertIn('id="'+key+'"',html)
+        for key in ('lang','fw','ai','cmd','db','lib','priority','abc','category','done','recent'): self.assertIn('id="'+key+'"',html)
         self.assertIn('id="lang"',html)
         self.assertIn('--langs:',html)
         self.assertIn('https://github.com/aon-co-jp/open-sec/tree/main/ledger/Rust/lettre',html)
