@@ -1,0 +1,8 @@
+[Unit]
+Description=Fetch, test and install the latest Open Sec
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/open-sec-sync
+TimeoutStartSec=10min

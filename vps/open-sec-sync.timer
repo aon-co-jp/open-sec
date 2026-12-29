@@ -1,0 +1,8 @@
+[Unit]
+Description=Check for a new Open Sec version every 5 minutes
+[Timer]
+OnBootSec=2min
+OnCalendar=*:0/5
+Persistent=true
+[Install]
+WantedBy=timers.target
