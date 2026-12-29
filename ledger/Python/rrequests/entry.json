@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-29",
+ "floors": [
+  "2.32.4"
+ ],
+ "ids": [
+  "CVE-2024-47081"
+ ],
+ "kind": "Library",
+ "lang": "Python",
+ "name": "requests",
+ "status": "version-check",
+ "time": 1798505165,
+ "version": "2.32.4"
+}
