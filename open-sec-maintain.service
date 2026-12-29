@@ -1,0 +1,7 @@
+[Unit]
+Description=Open Sec repository audit and tested dependency fixes (development PC only)
+[Service]
+Type=oneshot
+Environment=COLLECT_DB=aruaru
+ExecStart=/usr/bin/python3 -B %h/open-sec/maintain.py %h/open-sec-maintain --fix --fixer %h/aruaru-llm/experiments/pyserver/repo_audit.py
+TimeoutStartSec=4h
