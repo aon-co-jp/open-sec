@@ -117,6 +117,8 @@ def render(agg,search,verified):
         method=bi('需要は既定ブランチの Cargo.lock に該当通知があったリポジトリ数です。深刻度は取得済みのCVSS v3またはGitHubの評価の最大値です。未評価は安全を意味しません。','Demand counts distinct default branches with matching Cargo.lock alerts. Severity uses the highest available CVSS v3 or GitHub rating. Unrated does not imply safety.'),
         limits=bi('対応済みは独自版の限定試験と依存監査の合格を示します。導入先での解消や完全互換は未確認です。最近対応済み順は独自版の確認日時を使用します。各通知で利用系列に合った修正を確認してください。','Completed means an adapter passed scoped tests and dependency audit. Deployment and full compatibility remain unverified. Recent uses adapter verification time. Consult each advisory for branch-specific fixes.'),
         rows=''.join(detail(r,False) for i,r in enumerate(rows)))
+    names=[n for n in (ROOT/'repos.txt').read_text(encoding='utf-8').split() if re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,99}',n)] if (ROOT/'repos.txt').exists() else []
+    values['repos']='<section class="repos"><h2>'+bi('aon-co-jp の公開リポジトリ','Public repositories of aon-co-jp')+' ('+str(len(names))+')</h2><p><a href="https://github.com/aon-co-jp">https://github.com/aon-co-jp</a></p><ul>'+''.join('<li><a href="https://github.com/aon-co-jp/'+n+'">'+n+'</a></li>' for n in names)+'</ul></section>'
     page=(ROOT/'pages/index.html').read_text(encoding='utf-8-sig')
     return re.sub('@([a-z]+)@',lambda m:values[m[1]],page)
 if __name__=='__main__':
