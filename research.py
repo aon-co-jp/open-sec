@@ -48,13 +48,20 @@ def parse(text,eco,ident):
 def open_sec_research(state):
     state.mkdir(exist_ok=True,parents=True)
     with concurrent.futures.ThreadPoolExecutor(3) as pool: results=dict(pool.map(query,jobs()))
+    # Every source failed (network down or pages changed): keep the last good file. / 全滅なら前回の結果を残す。
+    if not any(v is not None for v in results.values()):
+        print('sources 0: kept the previous research.json')
+        return False
     rows=[]
     for line in Path(__file__).with_name('platforms.txt').read_text(encoding='utf-8-sig').splitlines():
-        name,lang,kind,floor,ident,*_=line.split('|')
+        fields=line.split('|')
+        if line.startswith('#') or len(fields)<5: continue
+        name,lang,kind,floor,ident,*_=fields
         if floor=='—': continue
         row=dict(name=name,lang=lang,id=ident,floor=floor,affected='branch')
         row['guard']=open_sec_generate(state/'repos',row)
         rows.append(row)
+    seen={(r['name'],r['id']) for r in rows}
     for eco in ECOS:
         for ident in (results.get(eco) or [])[:4]:
             try:
@@ -62,13 +69,22 @@ def open_sec_research(state):
                 if row:
                     row['guard']=open_sec_generate(state/'repos',row)
                     rows.append(row)
+                    seen.add((row['name'],row['id']))
             except Exception: continue
             time.sleep(.4)
+    # Keep what was found before, so one failed fetch does not drop it. / 以前見つけた分は消さない。
+    try:
+        for row in json.loads((state/'research.json').read_text())['rows']:
+            if row.get('affected')!='branch' and (row['name'],row['id']) not in seen and len(rows)<2000:
+                rows.append(row)
+                seen.add((row['name'],row['id']))
+    except (OSError,ValueError,KeyError,TypeError): pass
     data=dict(time=int(time.time()),sources=results,rows=rows)
     tmp=state/'research.tmp'
     tmp.write_text(json.dumps(data))
     tmp.replace(state/'research.json')
     print('sources',sum(v is not None for v in results.values()),'rows',len(rows))
+    return True
 if __name__=='__main__':
     import sys
-    open_sec_research(Path(sys.argv[1]))
+    sys.exit(0 if open_sec_research(Path(sys.argv[1])) else 2)

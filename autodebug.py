@@ -4,13 +4,12 @@ It never edits code or deploys. The log (debug-log.jsonl) is what a person or an
 import json,re,subprocess,sys,time
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
-MODULES=['test_open_sec','test_collect','test_store','test_ledger']
 def run(args):
     return subprocess.run([sys.executable,'-B','-m','unittest','-q',*args],cwd=HERE,capture_output=True,text=True,timeout=300)
 def failing(text):
     return sorted(set(re.findall(r'^(?:FAIL|ERROR): (\S+) \(([\w.]+)\)',text,re.M)))
 def main(log):
-    modules=[m for m in MODULES if (HERE/(m+'.py')).is_file()]
+    modules=sorted(p.stem for p in HERE.glob('test_*.py'))
     first=run(modules)
     entry=dict(time=int(time.time()),ok=first.returncode==0,modules=modules,failures=[])
     if first.returncode:
