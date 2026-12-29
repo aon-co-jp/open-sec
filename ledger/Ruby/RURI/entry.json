@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-29",
+ "floors": [
+  "1.0.4"
+ ],
+ "ids": [
+  "CVE-2025-61594"
+ ],
+ "kind": "Library",
+ "lang": "Ruby",
+ "name": "URI",
+ "status": "version-check",
+ "time": 1798505165,
+ "version": "1.0.4"
+}
