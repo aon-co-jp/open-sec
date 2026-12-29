@@ -27,7 +27,7 @@ def data_rows(agg,search,verified):
         severity=max([priority]+[i['severity'] for i in app.get('issues',{}).values()])
         fixed=verified.get(name,0) if new else 0
         if not guard and ledger.floors(floor):
-            try: guard=ledger.slug(name)
+            try: guard=ledger.pkg(name,kind)
             except ValueError: pass
         result.append(dict(name=name,lang=lang,kind=kind,issue=issue,old=old,refs=refs,floor=floor,new=new,guard=guard,level=severity,count=app.get('count'),fixed=fixed))
     known=set()
@@ -83,7 +83,7 @@ def detail(r,first):
         return '<section><div class="tag">'+duo(label)+'</div><h3>'+title+'</h3>'+''.join('<div class="value"><b>'+duo(k)+'</b>'+duo(v)+'</div>' for k,v in zip(tags,values))+'</section>'
     old=box('対応前 · 上流版/Original upstream',name,r['old'])
     if r['new']:
-        new=box('独自版 · 限定実装/Independent adapter',esc(ledger.slug(r['name'])),r['new'])
+        new=box('独自版 · 限定実装/Independent adapter',esc(ledger.pkg(r['name'],r['kind'])),r['new'])
     elif r['guard']:
         new=box('生成済み · 版検査/Generated version check',esc(r['guard']),['同一系列の版番号を修正の下限と比較。/Compare a version on the same branch against the fix floor.','下限前後の自動試験を実施。/Tests cover version boundaries.','製品本体の修正や互換実装は含まない。/Does not patch or replace the product.'])
     else:
@@ -91,7 +91,7 @@ def detail(r,first):
     links=''.join('<a href="'+esc(url)+'" rel="noreferrer">'+esc(key)+' ↗</a>' for key,url in r['refs'].items())
     if ledger.floors(r.get('floor')):
         try:
-            lg,nm=ledger.slug(r['lang']),ledger.slug(r['name'])
+            lg,nm=ledger.slug(r['lang']),ledger.pkg(r['name'],r['kind'])
             links+='<a href="'+esc(ledger.url(lg,nm))+'" rel="noreferrer">GitHub ↗</a>'
             links+=''.join('<a href="'+esc(ledger.raw(lg,nm,f))+'" download rel="noreferrer">'+bi('ダウンロード ','Download ')+f+'</a>' for f in ('check.py','rule.json'))
             links+='<a href="'+esc(ledger.ZIP)+'" rel="noreferrer">'+bi('全体 ZIP','Whole ZIP')+'</a>'

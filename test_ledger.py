@@ -4,9 +4,11 @@ import ledger,render
 
 AGG=dict(time=1767000000,expected=1,scanned=1,files=10,skipped=0,locks=1,packages={})
 class Slug(unittest.TestCase):
-    def test_no_r_prefix(self):
+    def test_r_prefix(self):
+        self.assertEqual(ledger.pkg('Laravel'),'RLaravel')
+        self.assertEqual(ledger.pkg('requests'),'rrequests')
+        self.assertEqual(ledger.pkg('PHP','Language'),'PHP')
         self.assertEqual(ledger.slug('Laravel'),'Laravel')
-        self.assertEqual(ledger.slug('requests'),'requests')
         self.assertEqual(ledger.slug('C++'),'CPlusPlus')
         self.assertEqual(ledger.slug('C#'),'CSharp')
     def test_rejects(self):
@@ -23,12 +25,12 @@ class Entries(unittest.TestCase):
         return render.data_rows(AGG,dict(time=1767000000,rows=[]),{'lettre':1767225600})
     def test_resolved_only_and_date(self):
         found=ledger.entries(self.rows(),1767000000)
-        self.assertIn(('Rust','lettre'),found)
-        e=found[('Rust','lettre')]
+        self.assertIn(('Rust','rlettre'),found)
+        e=found[('Rust','rlettre')]
         self.assertEqual((e['version'],e['date']),('0.11.26','2026-01-01'))
-        self.assertIn(('PHP','Laravel'),found)     # every row with a usable floor gets a version check
+        self.assertIn(('PHP','RLaravel'),found)     # every row with a usable floor gets a version check
         self.assertNotIn(('C','glibc'),found)      # no numeric floor: nothing honest to check
-        self.assertEqual(found[('Rust','lz4_flex')]['floors'],['0.11.6','0.12.1'])
+        self.assertEqual(found[('Rust','rlz4_flex')]['floors'],['0.11.6','0.12.1'])
     def test_write_is_idempotent_and_sorted(self):
         found=ledger.entries(self.rows(),1767000000)
         with tempfile.TemporaryDirectory() as td:
@@ -37,9 +39,9 @@ class Entries(unittest.TestCase):
             self.assertEqual(ledger.write(base,found),[])
             idx=json.loads((base/'ledger/index.json').read_text(encoding='utf8'))
             self.assertEqual(idx,sorted(idx,key=lambda x:(x['lang'].casefold(),x['name'].casefold())))
-            self.assertTrue((base/'ledger/Rust/lettre/README.japan.md').is_file())
+            self.assertTrue((base/'ledger/Rust/rlettre/README.japan.md').is_file())
             import subprocess,sys
-            d=base/'ledger/Rust/lz4_flex'
+            d=base/'ledger/Rust/rlz4_flex'
             self.assertEqual(subprocess.run([sys.executable,'-I','-B','check.py','0.11.5'],cwd=d,capture_output=True).returncode,2)
             self.assertEqual(subprocess.run([sys.executable,'-I','-B','check.py','0.12.1'],cwd=d,capture_output=True).returncode,0)
             self.assertEqual(subprocess.run([sys.executable,'-I','-B','check.py','0.13.0'],cwd=d,capture_output=True).returncode,1)
@@ -53,15 +55,15 @@ class Entries(unittest.TestCase):
             changed=ledger.write(base,found)
             self.assertEqual(ledger.commit(base,found,changed),len(changed))
             msg=subprocess.run(['git','-C',td,'log','--format=%s'],capture_output=True,text=True).stdout.splitlines()
-            self.assertIn('lettre 0.11.26 (2026-01-01)',msg)
+            self.assertIn('rlettre 0.11.26 (2026-01-01)',msg)
 class Page(unittest.TestCase):
     def test_sort_by_language_and_github_link(self):
         html=render.render(AGG,dict(time=1767000000,rows=[]),{'lettre':1767225600})
         for key in ('lang','fw','ai','cmd','db','lib','priority','abc','category','done','recent'): self.assertIn('id="'+key+'"',html)
         self.assertIn('id="lang"',html)
         self.assertIn('--langs:',html)
-        self.assertIn('https://github.com/aon-co-jp/open-sec/tree/main/ledger/Rust/lettre',html)
-        self.assertIn('https://raw.githubusercontent.com/aon-co-jp/open-sec/main/ledger/Rust/lettre/check.py',html)
+        self.assertIn('https://github.com/aon-co-jp/open-sec/tree/main/ledger/Rust/rlettre',html)
+        self.assertIn('https://raw.githubusercontent.com/aon-co-jp/open-sec/main/ledger/Rust/rlettre/check.py',html)
         self.assertIn('archive/refs/heads/main.zip',html)
 if __name__=='__main__': unittest.main()
 

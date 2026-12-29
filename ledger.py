@@ -1,4 +1,4 @@
-"""Ledger of resolved items, kept inside this repository: ledger/<language>/<name>/ (no R/r prefix).
+"""Ledger of resolved items, kept inside this repository: ledger/<language>/<name>/ (R/r prefix on package names).
 Each entry records the fixed version and the date; the git commit message carries both:
     <name> <version> (<YYYY-MM-DD>)
 Nothing here pushes or deploys. Pushing is a separate, explicit step."""
@@ -22,6 +22,10 @@ def slug(text):
     """Directory name for a language or package: same spelling as upstream, no R/r prefix."""
     if not re.fullmatch(r'[A-Za-z.][A-Za-z0-9_.+#/-]{0,78}',text) or '..' in text: raise ValueError('name')
     return text.replace('/','-').replace('++','PlusPlus').replace('#','Sharp')
+def pkg(text,kind=''):
+    """Entry name: the package name with a leading R (capital) or r (lower case), e.g. lettre -> rlettre. Language runtimes keep their own name."""
+    base=slug(text)
+    return base if kind=='Language' else ('R' if base[0].isupper() else 'r')+base
 def day(ts): return datetime.fromtimestamp(ts,JST).strftime('%Y-%m-%d')
 def entries(rows,searched_at):
     """rows = render.data_rows(...). Keep resolved items: adapter tested, or a generated version check."""
@@ -29,7 +33,7 @@ def entries(rows,searched_at):
     for r in rows:
         fl=floors(r.get('floor'))
         if not fl: continue
-        try: lang,name=slug(r['lang']),slug(r['name'])
+        try: lang,name=slug(r['lang']),pkg(r['name'],r.get('kind',''))
         except ValueError: continue
         ts=r['fixed'] or searched_at
         out[(lang,name)]=dict(name=r['name'],lang=r['lang'],version=', '.join(fl),floors=fl,date=day(ts),time=int(ts),kind=r.get('kind',''),status='adapter-tested' if r['fixed'] else 'version-check',ids=sorted(r['refs']))
@@ -74,7 +78,7 @@ def commit(base,found,changed):
         p='ledger/'+lang+'/'+name
         run=lambda *a: subprocess.run(['git','-C',str(base),*a],capture_output=True,env=env)
         if run('add','--',p,'ledger/index.json').returncode: continue
-        if run('-c','user.name=Open Sec','-c','user.email=local@localhost','commit','-q','-m',f"{e['name']} {e['version']} ({e['date']})",'--',p,'ledger/index.json').returncode==0: done+=1
+        if run('-c','user.name=Open Sec','-c','user.email=local@localhost','commit','-q','-m',f"{name} {e['version']} ({e['date']})",'--',p,'ledger/index.json').returncode==0: done+=1
     return done
 if __name__=='__main__':
     import render
