@@ -16,3 +16,7 @@
 ## aruaru-llm の運用 (2026-12-29 追記) / Running aruaru-llm
 **日本語**: aruaru-llm は VPS で1つだけ動かし(非同期・マルチスレッド)、open-sec・pl2pl・各サイトで共用する(分身の術でメモリ節約)。公開ページ https://easy-web.tokyo/aruaru-llm で翻訳と検索を試せる。入口 `/aruaru-api/` は easy-web.tokyo だけにあり(aruaru.tokyo・audiocafe.tokyo はただのホームページなので置かない)、回数制限つき(全サイト合計)で翻訳と検索だけ。デスクトップ版は Windows と Linux(v0.2.7)。macOS 版、公開チャット、open-sec・pl2pl との自動接続は未実装。
 **English**: One async, multi-threaded aruaru-llm instance on the VPS is shared by open-sec, pl2pl and the sites to save memory. Try translation and search at https://easy-web.tokyo/aruaru-llm. The `/aruaru-api/` entry exists only on easy-web.tokyo (aruaru.tokyo and audiocafe.tokyo are plain homepages and do not use it), rate limited (shared total), translation and search only. Desktop builds: Windows and Linux (v0.2.7). Not yet: macOS, public chat, automatic use from open-sec and pl2pl.
+
+## 2026-12-29 自動修正 / Automatic fixing (branch autodebug-fix)
+- 日本語: `autodebug_fix.py` を追加。テスト失敗時にこのコンピューター上のモデルが修正案を出し、全テストが通った修正だけを `autofix/*` ブランチへ push。テストは変更不可、main は変えない。試験は偽のモデルで実施し、実モデルでは未試験。定期実行と main への取り込みは未実施。
+- English: added `autodebug_fix.py`. A model on this computer proposes fixes; only one that passes all tests is pushed to an `autofix/*` branch. Tests cannot be edited and main is untouched. Tested with a fake model, not yet with a real one. Not scheduled, not merged into main.
