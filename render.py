@@ -12,7 +12,7 @@ def bi(ja,en):
     return '<span class="ja" lang="ja">'+esc(ja)+'</span><span class="en" lang="en">'+esc(en)+'</span>'
 def duo(s): return bi(*s.split('/',1))
 AI_NAMES=set('numpy scipy pandas scikit-learn sklearn tensorflow keras torch pytorch transformers tokenizers safetensors onnx onnxruntime xgboost lightgbm catboost jax jaxlib langchain llama-index llama-cpp-python openai anthropic huggingface-hub diffusers accelerate peft datasets sentencepiece tiktoken vllm gradio mlflow ray candle-core tch burn ndarray linfa smartcore llama_cpp'.split())
-KINDS={'AI Library':'AIライブラリ','Library':'ライブラリ','Language':'言語本体','Framework':'フレームワーク','Tool':'開発環境','Command':'Linuxコマンド','Shell':'シェル','Database':'データベース'}
+KINDS={'AI Library':'AIライブラリ','Library':'ライブラリ','Language':'言語本体','Framework':'フレームワーク','Tool':'開発環境','Command':'Linuxコマンド','Shell':'シェル','Database':'データベース','Project':'自作リポジトリ'}
 LEVELS=['未評価/Unrated','低/Low','中/Moderate','高/High','緊急/Critical']
 def reference(ident):
     if ident.startswith('RUSTSEC-'):return 'https://rustsec.org/advisories/'+ident+'.html'
