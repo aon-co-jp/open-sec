@@ -39,26 +39,25 @@ def scan(row,state,roots):
   else:
    path=td/'objects'
    cmd(['git','-c','credential.helper=','-c','credential.https://github.com.helper=!gh auth git-credential','clone','--bare','--single-branch','--no-tags','--depth=1','--filter=blob:limit=2097153','--','https://github.com/'+name+'.git',str(path)],timeout=300)
-  listing=cmd(['git','ls-tree','-rlz',oid],path)
+  listing=cmd(['git','ls-tree','-rz',oid],path)
   files=[];skipped=0;links=0
   for line in listing.split(b'\0'):
    if not line:continue
    meta,file=line.split(b'\t',1)
-   mode,kind,sha,size=meta.split()
+   mode,kind,sha=meta.split()
    if mode not in (b'100644',b'100755'):links+=1;continue
    file=file.decode('utf8','replace')
    if file.rsplit('.',1)[-1].lower() not in EXT and file.split('/')[-1]!='Cargo.lock':continue
-   if not size.isdigit() or int(size)>2097152:skipped+=1;continue
-   files.append((sha,file,int(size)))
+   files.append((sha,file))
   counts=collections.Counter()
   locks=[];examples=[];total=0
   with sp.Popen(['git','cat-file','--batch'],cwd=path,env=ENV,stdin=sp.PIPE,stdout=sp.PIPE,stderr=sp.DEVNULL) as proc:
-   for sha,file,size in files:
+   for sha,file in files:
     proc.stdin.write(sha+b'\n');proc.stdin.flush()
     header=proc.stdout.readline().split()
     if len(header)!=3: skipped+=1;continue
     raw=proc.stdout.read(int(header[2]));proc.stdout.read(1)
-    if len(raw)!=size or b'\0' in raw:skipped+=1;continue
+    if len(raw)!=int(header[2]) or len(raw)>2097152 or b'\0' in raw:skipped+=1;continue
     if file.split('/')[-1]=='Cargo.lock':
      locks.append((file,raw));continue
     total+=1
