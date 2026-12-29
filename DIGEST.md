@@ -8,3 +8,17 @@
 **未了**: push(認証は利用者)、VPS 配備と easy-web.tokyo/open-sec への反映(明示指示のあと、render.py は ledger.py も同じ場所に置く)、ledger の定期実行 unit、実データでの `--commit` の試運転、Google 検索の応答形式の変化への追従。
 **English**: On top of the published source (GitHub aon-co-jp/open-sec; last pushed commit 9e7e13a) this PC adds, as a local commit only (not pushed or deployed): `ledger.py` (resolved items recorded at `ledger/<language>/<name>/` with **no R/r prefix**; fixed version + date in entry.json and commit message `<name> <version> (<date>)`; `ledger/index.json` in language/A–Z order), `render.py` (new "By language" sort, "By date", A–Z kept; GitHub ledger link on resolved rows), `autodebug.py` (runs the tests, re-runs each failure to confirm reproduction, logs to `debug-log.jsonl`; it never edits code — a person or AI fixes the cause from the log). Tests: all 4 modules pass on Python 3.13 (needs 3.11+). Open: push (user's credentials), VPS deploy and publishing to easy-web.tokyo/open-sec (explicit go-ahead; copy ledger.py next to render.py), a timer for the ledger, a dry run of `--commit` on real data, tracking changes in Google result formats.
 **再開 / Resume**: 「F:\sandbox で再開して」→ `F:\sandbox\HANDOFF28.japan.md` の末尾。
+
+## 目標・進め方・再開 (2026-12-29 追記) / Goals, workflow and resume
+**日本語(目標・未達を含む)**
+- aruaru-llm: Google と GitHub で調査し、ChatGPT や Codex に似たオープンソース版の良い所を取り入れて(ライセンス確認)、Web・スマホアプリ・組み込み・ドライバー・OS を自動開発/DEBUG。Linux サーバー、Windows・macOS・Linux・Android・iPhone・iPad。チャットと添付。
+- 鍵・トークン: 指定されたファイルだけ読む。表示・ログ・コミット・AI 送信をしない。push・アップロード・配備・削除は了承後。
+- Web サイト: 素人は HTML・CSS・一部の JavaScript だけ。公開は Python 版、RMojo+RFastAPI は結果が完全一致してから切替。
+- VPS で Rust をビルドしない。ログと控えは上限つき。
+- 再開: 「作業フォルダ f:\sandbox 再開して」→ `F:\sandbox\RESUME29.md` を読み、日本語で続ける。
+**English (goals, not all achieved)**
+- aruaru-llm: research with Google and GitHub, combine strengths of open-source tools similar to ChatGPT and Codex (check licences), and build and debug websites, phone apps, embedded software, drivers and OSes, on Linux servers, Windows, macOS, Linux, Android, iPhone and iPad, with chat and attachments.
+- Keys and tokens: read only named files; never show, log, commit or send them to an AI; get approval before push, upload, deploy or delete.
+- Websites: amateurs edit only HTML, CSS and some JavaScript; publish the Python version until RMojo+RFastAPI matches exactly.
+- Never build Rust on the VPS; limit logs and backups.
+- Resume: say "resume in f:\sandbox", read `F:\sandbox\RESUME29.md`, reply in Japanese.

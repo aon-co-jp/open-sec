@@ -30,3 +30,17 @@ Python 3.11 以上(`tomllib`)。Windows のローカル試験25件が合格し�
 
 ## 解決済みの台帳・自動デバッグ(2026-12-29)
 `ledger.py` は解決済みの項目を `ledger/<言語>/<名前>/` に記録します(R/r を付けない名前)。修正版の番号と日付を entry.json に書き、コミットメッセージを `<名前> <版> (<日付>)` にします。`python3 ledger.py public.json research.json verified.json . --commit`(push はしません)。ページには「言語別」と「日付順」の並べ替えと、GitHub の ledger へのリンクがあります。`python3 autodebug.py` は試験を実行し、失敗を再現して `debug-log.jsonl` に記録します(コードは自動では書き換えません)。Python 3.11 以上。
+
+## 目標・進め方・再開 (2026-12-29 追記) / Goals, workflow and resume
+**日本語(目標・未達を含む)**
+- aruaru-llm: Google と GitHub で調査し、ChatGPT や Codex に似たオープンソース版の良い所を取り入れて(ライセンス確認)、Web・スマホアプリ・組み込み・ドライバー・OS を自動開発/DEBUG。Linux サーバー、Windows・macOS・Linux・Android・iPhone・iPad。チャットと添付。
+- 鍵・トークン: 指定されたファイルだけ読む。表示・ログ・コミット・AI 送信をしない。push・アップロード・配備・削除は了承後。
+- Web サイト: 素人は HTML・CSS・一部の JavaScript だけ。公開は Python 版、RMojo+RFastAPI は結果が完全一致してから切替。
+- VPS で Rust をビルドしない。ログと控えは上限つき。
+- 再開: 「作業フォルダ f:\sandbox 再開して」→ `F:\sandbox\RESUME29.md` を読み、日本語で続ける。
+**English (goals, not all achieved)**
+- aruaru-llm: research with Google and GitHub, combine strengths of open-source tools similar to ChatGPT and Codex (check licences), and build and debug websites, phone apps, embedded software, drivers and OSes, on Linux servers, Windows, macOS, Linux, Android, iPhone and iPad, with chat and attachments.
+- Keys and tokens: read only named files; never show, log, commit or send them to an AI; get approval before push, upload, deploy or delete.
+- Websites: amateurs edit only HTML, CSS and some JavaScript; publish the Python version until RMojo+RFastAPI matches exactly.
+- Never build Rust on the VPS; limit logs and backups.
+- Resume: say "resume in f:\sandbox", read `F:\sandbox\RESUME29.md`, reply in Japanese.
