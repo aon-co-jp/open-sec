@@ -70,6 +70,12 @@ class ClientTests(unittest.TestCase):
         self.assertEqual(hits[0]["snippet"], "upgrade to 1.2.3")
         self.assertEqual(seen[0], {"q": "CVE-2025-1 fix", "hl": "ja", "gl": "JP", "n": 5})
 
+    def test_server_shape(self):
+        hits = aruaru_search.normalise(
+            [{"title": "T", "link": "https://example.com/a", "snippet": "S",
+              "engines": ["duckduckgo"], "score": 1.5}], 5)
+        self.assertEqual(hits, [{"title": "T", "url": "https://example.com/a", "snippet": "S"}])
+
     def test_spacing_and_cooldown(self):
         clock = Clock()
         srv, url, _ = serve()

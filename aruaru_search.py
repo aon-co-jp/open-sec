@@ -6,8 +6,9 @@ If nothing listens there, the first request fails and the client rests (no harm,
 Results are untrusted data: control characters are stripped, lengths are clipped, only https links are kept,
 and nothing here ever opens a link or runs anything found in a result.
 Requests are spaced (default 3 s); after any failure the client rests (default 20 minutes), because the search
-engines behind aruaru-search refuse bursts. The field names inside "results" are not verified against the real
-server yet, so several common names are accepted.
+engines behind aruaru-search refuse bursts. The server answers {"results":[{title,link,snippet,engines,score}],
+"warnings":[...]} (checked against aruaru-search src/connect.rs and src/search.rs, commit 36e3e41);
+other common field names are still accepted.
 """
 import json
 import os
