@@ -30,3 +30,6 @@
 ## スマホ計測と作業プログラム (2026-12-30) / Phone results and worker
 - 日本語: Android(A78×4+A55×4、メモリー11.2GiB)で open-cpu を実測。NEON の RAID 用計算は1コアで約4.8倍、4コアが最速(23,686 MiB/s、内積33.4 GFLOP/s)で7コアは低下。スマホに任せる仕事は4本まで。処理の優先順は PC、スマホ、クラウド(重い仕事はスマホに回さない)。作業プログラムは aruaru-llm の `experiments/pyserver/worker.py`(軽い仕事のみ、https サーバー未公開)。
 - English: open-cpu measured on an Android phone (4x A78 + 4x A55, 11.2 GiB). NEON GF math is about 4.8x faster on one core; 4 threads were fastest (23,686 MiB/s, dot 33.4 GFLOP/s), 7 were slower, so use at most 4 on the phone. Priority: PC, phone, cloud (no heavy jobs on phones). Worker: aruaru-llm `experiments/pyserver/worker.py` (light jobs only; no https server published yet).
+
+2026-12-30: `autodebug.py` の不具合を修正(Python 3.11 以上では失敗の再実行名が二重になり、常に「再現した」と記録されていた)。試験ファイルは自動で全部拾う。時間切れは記録して続行。記録は新しい200件まで。試験 `test_autodebug.py` を追加。
+2026-12-30: fixed `autodebug.py` (on Python 3.11+ the rerun name was doubled, so every failure was logged as reproduced); it now discovers all test files, records timeouts, keeps the newest 200 log entries. Added `test_autodebug.py`.
