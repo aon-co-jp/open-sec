@@ -43,7 +43,8 @@ def data_rows(agg,search,verified):
         refs={key:reference(key) for key in pkg['issues']}
         add(name,'Rust','Library','依存する版にRustSecの通知あり。対象機能の利用を要確認。/RustSec match in a lockfile. Verify whether affected features are used.',
             ['Rust依存ライブラリ/Rust dependency','既存プロジェクトで利用中/Already integrated','通知ごとに修正範囲が異なる/Version ranges vary by advisory'],refs)
-    for line in (ROOT/'platforms.txt').read_text(encoding='utf-8-sig').splitlines():
+    import bulletin
+    for line in (ROOT/'platforms.txt').read_text(encoding='utf-8-sig').splitlines()+bulletin.rows(ROOT):
         name,lang,kind,floor,ident,url,issue,*old=line.split('|')
         add(name,lang,kind,issue,old,{ident:url},floor,guard=guards.get((name,ident)))
     for item in search['rows']:

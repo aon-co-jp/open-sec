@@ -75,3 +75,15 @@ class Kinds(unittest.TestCase):
         self.assertEqual(by['numpy']['ai'],0)                       # AI libraries first in the AI sort
         self.assertLess(by['Laravel']['fw'],by['requests']['fw'])   # frameworks before plain libraries
         self.assertLess(by['requests']['lib'],by['PHP']['lib'])     # libraries before language runtimes
+
+class Bulletin(unittest.TestCase):
+    def test_split_per_product(self):
+        import bulletin
+        rows=bulletin.rows(Path(__file__).parent)
+        names={r.split('|')[0]:r.split('|') for r in rows}
+        self.assertEqual(names['Snowflake-Connector-for-Python'][3],'4.8.0')
+        self.assertEqual(names['Snowflake-Go-driver'][3],'2.3.0')
+        self.assertGreaterEqual(len(rows),9)
+        self.assertEqual(ledger.floors(names['Snowflake-ODBC-driver'][3]),['4.0.0'])
+        self.assertEqual(bulletin.parse('url: http://x\nPatched Versions\n- A: 1.2.3\n','X'),[])   # only https URLs
+        self.assertEqual(bulletin.parse('url: https://a.example/x\nPatched Versions\n- A b: 1.2.3; rm\n','X'),[])
