@@ -41,6 +41,28 @@ class AutoDebugTests(unittest.TestCase):
                 autodebug.append(log, {"n": i}, keep=3)
             self.assertEqual([json.loads(x)["n"] for x in log.read_text().splitlines()], [2, 3, 4])
 
+    def test_cause_search_and_repeat_count(self):
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "test_sample.py").write_text(
+                "import unittest\nclass T(unittest.TestCase):\n    def test_x(self):\n        {}['secret/key']\n",
+                encoding="utf8",
+            )
+            log = Path(d, "log.jsonl")
+            queries = []
+
+            def search(q, n):
+                queries.append(q)
+                return [{"title": "t", "url": "https://example.com/a", "snippet": "ignored"}]
+
+            autodebug.main(str(log), Path(d), search)
+            autodebug.main(str(log), Path(d), search)
+            first, second = [json.loads(x)["failures"][0] for x in log.read_text(encoding="utf8").splitlines()]
+            self.assertTrue(first["error"].startswith("KeyError"))
+            self.assertEqual(first["where"], "test_sample.py:4")
+            self.assertEqual((first["seen_before"], second["seen_before"]), (0, 1))
+            self.assertEqual(queries, ["python KeyError:"])
+            self.assertEqual(first["refs"], [{"title": "t", "url": "https://example.com/a"}])
+
 
 if __name__ == "__main__":
     unittest.main()

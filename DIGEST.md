@@ -33,3 +33,6 @@
 
 2026-12-30: `autodebug.py` の不具合を修正(Python 3.11 以上では失敗の再実行名が二重になり、常に「再現した」と記録されていた)。試験ファイルは自動で全部拾う。時間切れは記録して続行。記録は新しい200件まで。試験 `test_autodebug.py` を追加。
 2026-12-30: fixed `autodebug.py` (on Python 3.11+ the rerun name was doubled, so every failure was logged as reproduced); it now discovers all test files, records timeouts, keeps the newest 200 log entries. Added `test_autodebug.py`.
+
+2026-12-30: `autodebug.py` が原因の行・場所・過去の回数を記録。`--search` で新しい再現する失敗に aruaru-search の参考リンクを付ける(検索語からパス・値は除く)。
+2026-12-30: `autodebug.py` now logs the error line, location and repeat count; `--search` attaches aruaru-search links to new reproduced failures (paths and values are stripped from the query).
