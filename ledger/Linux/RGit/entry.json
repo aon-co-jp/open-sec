@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-29",
+ "floors": [
+  "2.45.1"
+ ],
+ "ids": [
+  "CVE-2024-32002"
+ ],
+ "kind": "Command",
+ "lang": "Linux",
+ "name": "Git",
+ "status": "version-check",
+ "time": 1798505165,
+ "version": "2.45.1"
+}

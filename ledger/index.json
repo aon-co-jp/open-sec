@@ -1,0 +1,365 @@
+[
+ {
+  "name": "curl",
+  "lang": "Linux",
+  "version": "8.4.0",
+  "floors": [
+   "8.4.0"
+  ],
+  "date": "2026-12-29",
+  "time": 1798505165,
+  "kind": "Command",
+  "status": "version-check",
+  "path": "ledger/Linux/rcurl"
+ },
+ {
+  "name": "Git",
+  "lang": "Linux",
+  "version": "2.45.1",
+  "floors": [
+   "2.45.1"
+  ],
+  "date": "2026-12-29",
+  "time": 1798505165,
+  "kind": "Command",
+  "status": "version-check",
+  "path": "ledger/Linux/RGit"
+ },
+ {
+  "name": "Redis",
+  "lang": "NoSQL",
+  "version": "7.4.3, 7.2.8, 6.2.18",
+  "floors": [
+   "7.4.3",
+   "7.2.8",
+   "6.2.18"
+  ],
+  "date": "2026-12-29",
+  "time": 1798505165,
+  "kind": "Database",
+  "status": "version-check",
+  "path": "ledger/NoSQL/RRedis"
+ },
+ {
+  "name": "Perl",
+  "lang": "Perl",
+  "version": "5.40.2",
+  "floors": [
+   "5.40.2"
+  ],
+  "date": "2026-12-29",
+  "time": 1798505165,
+  "kind": "Language",
+  "status": "version-check",
+  "path": "ledger/Perl/Perl"
+ },
+ {
+  "name": "Guzzle",
+  "lang": "PHP",
+  "version": "7.4.5",
+  "floors": [
+   "7.4.5"
+  ],
+  "date": "2026-12-29",
+  "time": 1798505165,
+  "kind": "Library",
+  "status": "version-check",
+  "path": "ledger/PHP/RGuzzle"
+ },
+ {
+  "name": "Laravel",
+  "lang": "PHP",
+  "version": "12.1.1",
+  "floors": [
+   "12.1.1"
+  ],
+  "date": "2026-12-29",
+  "time": 1798505165,
+  "kind": "Framework",
+  "status": "version-check",
+  "path": "ledger/PHP/RLaravel"
+ },
+ {
+  "name": "PHP",
+  "lang": "PHP",
+  "version": "8.3.19",
+  "floors": [
+   "8.3.19"
+  ],
+  "date": "2026-12-29",
+  "time": 1798505165,
+  "kind": "Language",
+  "status": "version-check",
+  "path": "ledger/PHP/PHP"
+ },
+ {
+  "name": "Django",
+  "lang": "Python",
+  "version": "5.2.8",
+  "floors": [
+   "5.2.8"
+  ],
+  "date": "2026-12-29",
+  "time": 1798505165,
+  "kind": "Framework",
+  "status": "version-check",
+  "path": "ledger/Python/RDjango"
+ },
+ {
+  "name": "Python",
+  "lang": "Python",
+  "version": "3.13.4",
+  "floors": [
+   "3.13.4"
+  ],
+  "date": "2026-12-29",
+  "time": 1798505165,
+  "kind": "Language",
+  "status": "version-check",
+  "path": "ledger/Python/Python"
+ },
+ {
+  "name": "requests",
+  "lang": "Python",
+  "version": "2.32.4",
+  "floors": [
+   "2.32.4"
+  ],
+  "date": "2026-12-29",
+  "time": 1798505165,
+  "kind": "Library",
+  "status": "version-check",
+  "path": "ledger/Python/rrequests"
+ },
+ {
+  "name": "snowflake-connector-python",
+  "lang": "Python",
+  "version": "4.8.0",
+  "floors": [
+   "4.8.0"
+  ],
+  "date": "2026-12-29",
+  "time": 1798505165,
+  "kind": "Library",
+  "status": "version-check",
+  "path": "ledger/Python/rsnowflake-connector-python"
+ },
+ {
+  "name": "URI",
+  "lang": "Ruby",
+  "version": "1.0.4",
+  "floors": [
+   "1.0.4"
+  ],
+  "date": "2026-12-29",
+  "time": 1798505165,
+  "kind": "Library",
+  "status": "version-check",
+  "path": "ledger/Ruby/RURI"
+ },
+ {
+  "name": "axum-core",
+  "lang": "Rust",
+  "version": "0.2.8",
+  "floors": [
+   "0.2.8"
+  ],
+  "date": "2026-12-29",
+  "time": 1798505165,
+  "kind": "Framework",
+  "status": "version-check",
+  "path": "ledger/Rust/raxum-core"
+ },
+ {
+  "name": "bytes",
+  "lang": "Rust",
+  "version": "1.11.1",
+  "floors": [
+   "1.11.1"
+  ],
+  "date": "2026-12-29",
+  "time": 1798505165,
+  "kind": "Library",
+  "status": "version-check",
+  "path": "ledger/Rust/rbytes"
+ },
+ {
+  "name": "cookie",
+  "lang": "Rust",
+  "version": "0.18.3",
+  "floors": [
+   "0.18.3"
+  ],
+  "date": "2026-12-29",
+  "time": 1798505165,
+  "kind": "Library",
+  "status": "version-check",
+  "path": "ledger/Rust/rcookie"
+ },
+ {
+  "name": "curve25519-dalek",
+  "lang": "Rust",
+  "version": "5.1.0",
+  "floors": [
+   "5.1.0"
+  ],
+  "date": "2026-12-29",
+  "time": 1798505165,
+  "kind": "Library",
+  "status": "version-check",
+  "path": "ledger/Rust/rcurve25519-dalek"
+ },
+ {
+  "name": "lettre",
+  "lang": "Rust",
+  "version": "0.11.26",
+  "floors": [
+   "0.11.26"
+  ],
+  "date": "2026-12-29",
+  "time": 1798505165,
+  "kind": "Library",
+  "status": "version-check",
+  "path": "ledger/Rust/rlettre"
+ },
+ {
+  "name": "libsqlite3-sys",
+  "lang": "Rust",
+  "version": "0.39.0",
+  "floors": [
+   "0.39.0"
+  ],
+  "date": "2026-12-29",
+  "time": 1798505165,
+  "kind": "Library",
+  "status": "version-check",
+  "path": "ledger/Rust/rlibsqlite3-sys"
+ },
+ {
+  "name": "lz4_flex",
+  "lang": "Rust",
+  "version": "0.11.6, 0.12.1",
+  "floors": [
+   "0.11.6",
+   "0.12.1"
+  ],
+  "date": "2026-12-29",
+  "time": 1798505165,
+  "kind": "Library",
+  "status": "version-check",
+  "path": "ledger/Rust/rlz4_flex"
+ },
+ {
+  "name": "p521",
+  "lang": "Rust",
+  "version": "0.14.1",
+  "floors": [
+   "0.14.1"
+  ],
+  "date": "2026-12-29",
+  "time": 1798505165,
+  "kind": "Library",
+  "status": "version-check",
+  "path": "ledger/Rust/rp521"
+ },
+ {
+  "name": "Rust",
+  "lang": "Rust",
+  "version": "1.77.2",
+  "floors": [
+   "1.77.2"
+  ],
+  "date": "2026-12-29",
+  "time": 1798505165,
+  "kind": "Language",
+  "status": "version-check",
+  "path": "ledger/Rust/Rust"
+ },
+ {
+  "name": "serde_json",
+  "lang": "Rust",
+  "version": "1.0.157",
+  "floors": [
+   "1.0.157"
+  ],
+  "date": "2026-12-29",
+  "time": 1798505165,
+  "kind": "Library",
+  "status": "version-check",
+  "path": "ledger/Rust/rserde_json"
+ },
+ {
+  "name": "url",
+  "lang": "Rust",
+  "version": "2.5.9",
+  "floors": [
+   "2.5.9"
+  ],
+  "date": "2026-12-29",
+  "time": 1798505165,
+  "kind": "Library",
+  "status": "version-check",
+  "path": "ledger/Rust/rurl"
+ },
+ {
+  "name": "zbus",
+  "lang": "Rust",
+  "version": "6.9.0",
+  "floors": [
+   "6.9.0"
+  ],
+  "date": "2026-12-29",
+  "time": 1798505165,
+  "kind": "Library",
+  "status": "version-check",
+  "path": "ledger/Rust/rzbus"
+ },
+ {
+  "name": "CockroachDB",
+  "lang": "SQL",
+  "version": "26.1.2, 25.4.7, 25.2.16, 24.3.30, 24.1.27, 23.2.30",
+  "floors": [
+   "26.1.2",
+   "25.4.7",
+   "25.2.16",
+   "24.3.30",
+   "24.1.27",
+   "23.2.30"
+  ],
+  "date": "2026-12-29",
+  "time": 1798505165,
+  "kind": "Database",
+  "status": "version-check",
+  "path": "ledger/SQL/RCockroachDB"
+ },
+ {
+  "name": "PostgreSQL",
+  "lang": "SQL",
+  "version": "17.3, 16.7, 15.11, 14.16, 13.19",
+  "floors": [
+   "17.3",
+   "16.7",
+   "15.11",
+   "14.16",
+   "13.19"
+  ],
+  "date": "2026-12-29",
+  "time": 1798505165,
+  "kind": "Database",
+  "status": "version-check",
+  "path": "ledger/SQL/RPostgreSQL"
+ },
+ {
+  "name": "SQLite",
+  "lang": "SQL",
+  "version": "3.50.2",
+  "floors": [
+   "3.50.2"
+  ],
+  "date": "2026-12-29",
+  "time": 1798505165,
+  "kind": "Database",
+  "status": "version-check",
+  "path": "ledger/SQL/RSQLite"
+ }
+]
