@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-29",
+ "floors": [
+  "3.13.4"
+ ],
+ "ids": [
+  "CVE-2025-4517"
+ ],
+ "kind": "Language",
+ "lang": "Python",
+ "name": "Python",
+ "status": "version-check",
+ "time": 1798505165,
+ "version": "3.13.4"
+}
