@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-29",
+ "floors": [
+  "8.4.0"
+ ],
+ "ids": [
+  "CVE-2023-38545"
+ ],
+ "kind": "Command",
+ "lang": "Linux",
+ "name": "curl",
+ "status": "version-check",
+ "time": 1798505165,
+ "version": "8.4.0"
+}
