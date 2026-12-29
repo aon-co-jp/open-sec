@@ -41,6 +41,10 @@ class AutoDebugTests(unittest.TestCase):
                 autodebug.append(log, {"n": i}, keep=3)
             self.assertEqual([json.loads(x)["n"] for x in log.read_text().splitlines()], [2, 3, 4])
 
+    def test_query_keeps_module_names_only(self):
+        self.assertEqual(autodebug.query_for("ModuleNotFoundError: No module named 'tomllib'"), "python ModuleNotFoundError: No module named tomllib")
+        self.assertNotIn("hunter", autodebug.query_for("ValueError: bad token 'hunter' at /home/a/b.py"))
+
     def test_cause_search_and_repeat_count(self):
         with tempfile.TemporaryDirectory() as d:
             Path(d, "test_sample.py").write_text(

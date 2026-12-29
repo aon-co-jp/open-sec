@@ -29,6 +29,8 @@ def cause(text,folder=HERE):
     return (lines[-1][:200] if lines else ''),where
 def query_for(error):
     """A search query without paths, addresses, numbers or quoted values (nothing private leaves the machine)."""
+    # module and attribute names are what makes a search useful; other quoted values are dropped
+    error=re.sub(r"(No module named|has no attribute|cannot import name) '([A-Za-z_][A-Za-z_.]{0,60})'",r'\1 \2',error)
     q=re.sub(r"'[^']*'|\"[^\"]*\"|\S*[/\\]\S*|\S*@\S*|0x[0-9a-f]+|\d+",' ',error)
     return ' '.join(('python '+q).split())[:120]
 def seen_before(log,failure):
