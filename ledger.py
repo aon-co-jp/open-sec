@@ -9,13 +9,13 @@ JST=timezone(timedelta(hours=9))
 OWNER_REPO='aon-co-jp/open-sec'
 TEMPLATE=Path(__file__).with_name('guard_template.py')
 VERSION=re.compile(r'[0-9]{1,5}(?:\.[0-9]{1,5}){2,3}')
-_V=r'v?[0-9]{1,5}(?:\.[0-9]{1,5}){2,3}'
+_V=r'v?[0-9]{1,5}(?:\.[0-9]{1,5}){1,3}'
 FLOORS=re.compile(r'('+_V+r')(?: \(<[0-9.]+\))?(?: / ≥?('+_V+r')(?: \(<[0-9.]+\))?)*')
 def floors(text):
     """Fixed versions in a floor text: '1.2.3' or '0.11.6 (<0.12) / ≥0.12.1'. Empty list when there is none."""
     text=(text or '').strip()
     if not FLOORS.fullmatch(text): return []
-    return list(dict.fromkeys(v.lstrip('v') for v in re.findall(_V,text)))
+    return list(dict.fromkeys(v.lstrip('v') for v in re.findall(_V,re.sub(r'\(<[0-9.]+\)','',text))))
 MAX_COMMITS=50
 def slug(text):
     """Directory name for a language or package: same spelling as upstream, no R/r prefix."""

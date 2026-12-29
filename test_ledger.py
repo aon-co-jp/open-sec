@@ -17,7 +17,7 @@ class Floors(unittest.TestCase):
         self.assertEqual(ledger.floors('1.2.3'),['1.2.3'])
         self.assertEqual(ledger.floors('v1.2.3'),['1.2.3'])
         self.assertEqual(ledger.floors('0.11.6 (<0.12) / ≥0.12.1'),['0.11.6','0.12.1'])
-        for bad in ['','—',None,'1.2','latest','1.2.3; rm -rf /']: self.assertEqual(ledger.floors(bad),[])
+        for bad in ['','—',None,'1','latest','1.2.3; rm -rf /']: self.assertEqual(ledger.floors(bad),[])
 class Entries(unittest.TestCase):
     def rows(self):
         return render.data_rows(AGG,dict(time=1767000000,rows=[]),{'lettre':1767225600})

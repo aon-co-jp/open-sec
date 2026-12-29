@@ -1,7 +1,7 @@
 import json, re, sys
 from pathlib import Path
 
-VERSION = r'(?:0|[1-9][0-9]{0,4})(?:\.(?:0|[1-9][0-9]{0,4})){2,3}'
+VERSION = r'(?:0|[1-9][0-9]{0,4})(?:\.(?:0|[1-9][0-9]{0,4})){1,3}'
 
 def check(version, floor):
     """floor: one fixed version, or a list of fixed versions (one per supported branch)."""
@@ -11,7 +11,8 @@ def check(version, floor):
     current = tuple(map(int, version.split('.')))
     for f in floors:
         required = tuple(map(int, f.split('.')))
-        if len(current) == len(required) and current[:2] == required[:2]:
+        k = 1 if len(required) == 2 else 2   # two-part versions (17.3) branch on the major only
+        if len(current) == len(required) and current[:k] == required[:k]:
             return 'meets-floor' if current >= required else 'below-floor'
     return 'other-branch'
 
