@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-29",
+ "floors": [
+  "5.2.8"
+ ],
+ "ids": [
+  "CVE-2025-64458"
+ ],
+ "kind": "Framework",
+ "lang": "Python",
+ "name": "Django",
+ "status": "version-check",
+ "time": 1798505165,
+ "version": "5.2.8"
+}
