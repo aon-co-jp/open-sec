@@ -87,3 +87,36 @@ class Bulletin(unittest.TestCase):
         self.assertEqual(ledger.floors(names['Snowflake-ODBC-driver'][3]),['4.0.0'])
         self.assertEqual(bulletin.parse('url: http://x\nPatched Versions\n- A: 1.2.3\n','X'),[])   # only https URLs
         self.assertEqual(bulletin.parse('url: https://a.example/x\nPatched Versions\n- A b: 1.2.3; rm\n','X'),[])
+
+class AutoFix(unittest.TestCase):
+    LOCK='[[package]]\nname = "bytes"\nversion = "1.5.0"\n\n[[package]]\nname = "bytes"\nversion = "1.10.1"\n\n[[package]]\nname = "tokio"\nversion = "1.0.0"\n'
+    def test_plan(self):
+        import autofix
+        self.assertEqual(autofix.plan(self.LOCK,'bytes',['1.5.2','1.10.5']),[('1.5.0','1.5.2'),('1.10.1','1.10.5')])
+        self.assertEqual(autofix.plan(self.LOCK,'bytes',['1.11.1']),[])   # other branch: no jump to another minor
+        self.assertEqual(autofix.plan(self.LOCK,'bytes',['2.0.0']),[])
+        self.assertEqual(autofix.plan(self.LOCK,'serde',['1.0.0']),[])
+    def test_refuses_bad_input_and_dirty_tree(self):
+        import autofix,subprocess,tempfile
+        self.assertEqual(autofix.fix('/nonexistent','bad name',['1.0.0']),'skipped')
+        with tempfile.TemporaryDirectory() as d:
+            for c in (['init','-q'],['config','user.email','a@b'],['config','user.name','a']): subprocess.run(['git']+c,cwd=d,check=True)
+            (Path(d)/'Cargo.lock').write_text(self.LOCK); subprocess.run(['git','add','.'],cwd=d,check=True); subprocess.run(['git','commit','-qm','x'],cwd=d,check=True)
+            (Path(d)/'Cargo.lock').write_text(self.LOCK+'\n')
+            self.assertEqual(autofix.fix(d,'bytes',['1.11.1']),'dirty-tree')
+
+class AutofixPush(unittest.TestCase):
+    def test_push_only_fix_branch_to_remote(self):
+        import autofix,subprocess,tempfile
+        g=lambda *a,cwd:subprocess.run(['git','-c','user.name=t','-c','user.email=t@t',*a],cwd=cwd,capture_output=True,text=True,check=True)
+        with tempfile.TemporaryDirectory() as d:
+            d=Path(d); remote=d/'remote.git'; work=d/'work'
+            g('init','-q','--bare',str(remote),cwd=d); g('init','-q',str(work),cwd=d)
+            (work/'a').write_text('x'); g('add','a',cwd=work); g('commit','-q','-m','i',cwd=work)
+            g('remote','add','origin',str(remote),cwd=work)
+            g('switch','-q','-c','open-sec/fix-bytes-1.5.2',cwd=work)
+            self.assertEqual(autofix.push_branch(work,'open-sec/fix-bytes-1.5.2'),'pushed')
+            self.assertIn('open-sec/fix-bytes-1.5.2',g('branch','-a',cwd=remote).stdout)
+            for bad in ['main','master','open-sec/fix-x..y','--force','open-sec/fix-a;b']:
+                self.assertEqual(autofix.push_branch(work,bad),'push-refused')
+            self.assertEqual(autofix.push_branch(work,'open-sec/fix-bytes-1.5.2',remote='nowhere'),'no-remote')
