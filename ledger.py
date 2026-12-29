@@ -2,6 +2,7 @@
 Each entry records the fixed version and the date; the git commit message carries both:
     <name> <version> (<YYYY-MM-DD>)
 Nothing here pushes or deploys. Pushing is a separate, explicit step."""
+import readme_i18n
 import json,re,subprocess,sys,os
 from pathlib import Path
 from datetime import datetime,timezone,timedelta
@@ -31,7 +32,7 @@ def entries(rows,searched_at):
         try: lang,name=slug(r['lang']),slug(r['name'])
         except ValueError: continue
         ts=r['fixed'] or searched_at
-        out[(lang,name)]=dict(name=r['name'],lang=r['lang'],version=', '.join(fl),floors=fl,date=day(ts),time=int(ts),status='adapter-tested' if r['fixed'] else 'version-check',ids=sorted(r['refs']))
+        out[(lang,name)]=dict(name=r['name'],lang=r['lang'],version=', '.join(fl),floors=fl,date=day(ts),time=int(ts),kind=r.get('kind',''),status='adapter-tested' if r['fixed'] else 'version-check',ids=sorted(r['refs']))
     return out
 def url(lang,name):
     return 'https://github.com/'+OWNER_REPO+'/tree/main/ledger/'+lang+'/'+name
@@ -55,8 +56,8 @@ def write(base,found):
             for f in d.iterdir(): f.unlink()
             d.rmdir()
             continue
-        (d/'README.md').write_text(f"# {e['name']} ({e['lang']})\n\nFixed version: **{e['version']}** — checked {e['date']} (JST).\nStatus: {e['status']}. Advisories: {', '.join(e['ids'])}.\n\nA record of an upstream fix floor. It does not patch the product.\n\nCheck a version: `python check.py <version>` (exit 0 = meets the floor). Self test: `python check.py --test`.\n",encoding='utf8')
-        (d/'README.japan.md').write_text(f"# {e['name']} ({e['lang']})\n\n修正版: **{e['version']}** — 確認日 {e['date']}(JST)。\n状態: {e['status']}。通知: {', '.join(e['ids'])}。\n\n上流の修正版の記録です。製品本体は修正しません。\n\n版の確認: `python check.py <版>`(終了コード 0 = 下限を満たす)。自己試験: `python check.py --test`。\n",encoding='utf8')
+        for code in readme_i18n.T:
+            (d/('README.md' if code=='en' else 'README.japan.md' if code=='ja' else 'README.'+code+'.md')).write_text(readme_i18n.readme(code,e),encoding='utf8')
         changed.append((lang,name))
     index=sorted(({k:v for k,v in e.items() if k!='ids'}|{'path':'ledger/'+l+'/'+n} for (l,n),e in found.items()),key=lambda x:(x['lang'].casefold(),x['name'].casefold()))
     (base/'ledger').mkdir(exist_ok=True)

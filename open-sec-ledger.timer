@@ -1,0 +1,8 @@
+[Unit]
+Description=Update the ledger every hour (also after a reboot)
+[Timer]
+OnBootSec=8min
+OnCalendar=*-*-* *:30:00
+Persistent=true
+[Install]
+WantedBy=timers.target

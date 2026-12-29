@@ -42,6 +42,9 @@ class Entries(unittest.TestCase):
             d=base/'ledger/Rust/lz4_flex'
             self.assertEqual(subprocess.run([sys.executable,'-I','-B','check.py','0.11.5'],cwd=d,capture_output=True).returncode,2)
             self.assertEqual(subprocess.run([sys.executable,'-I','-B','check.py','0.12.1'],cwd=d,capture_output=True).returncode,0)
+            self.assertEqual(subprocess.run([sys.executable,'-I','-B','check.py','0.13.0'],cwd=d,capture_output=True).returncode,1)
+            self.assertEqual(len(list(d.glob('README*.md'))),30)
+            self.assertIn('0.12.1',(d/'README.zh-CN.md').read_text(encoding='utf8'))
     def test_commit_message_has_version_and_date(self):
         found=ledger.entries(self.rows(),1767000000)
         with tempfile.TemporaryDirectory() as td:

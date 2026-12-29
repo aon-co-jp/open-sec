@@ -1,0 +1,15 @@
+[Unit]
+Description=Open Sec ledger (resolved items, 30-language READMEs, commits only)
+After=open-sec-research.service
+ConditionPathExists=/var/lib/open-sec-repo/.git
+[Service]
+Type=oneshot
+User=open-sec
+WorkingDirectory=/var/lib/open-sec-repo
+ExecStart=/usr/bin/python3 -B /usr/local/lib/open-sec/ledger.py /var/lib/open-sec-input/public.json /var/lib/open-sec-research/research.json /var/lib/open-sec-input/verified.json /var/lib/open-sec-repo --commit
+# Push only when the owner has installed a deploy key; without it the commits stay local.
+ExecStartPost=/bin/sh -c 'test -f /etc/open-sec/deploy-key && GIT_SSH_COMMAND="ssh -i /etc/open-sec/deploy-key -o IdentitiesOnly=yes" git -C /var/lib/open-sec-repo push origin main || true'
+NoNewPrivileges=yes
+MemoryMax=256M
+CPUQuota=30%
+TimeoutStartSec=10min

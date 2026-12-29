@@ -28,5 +28,5 @@ if __name__=='__main__':
     elif len(sys.argv)==2:
         result=check(sys.argv[1],floor)
         print(result)
-        sys.exit(0 if result=='meets-floor' else 2)
+        sys.exit({'meets-floor':0,'below-floor':2}.get(result,1))
     else: sys.exit(2)
