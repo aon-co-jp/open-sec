@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-29",
+ "floors": [
+  "0.14.1"
+ ],
+ "ids": [
+  "RUSTSEC-2026-0662"
+ ],
+ "kind": "Library",
+ "lang": "Rust",
+ "name": "p521",
+ "status": "version-check",
+ "time": 1798505165,
+ "version": "0.14.1"
+}
