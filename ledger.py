@@ -73,7 +73,11 @@ def commit(base,found,changed):
     """One commit per changed entry; message = '<name> <version> (<date>)'. No push."""
     env=dict(os.environ,GIT_CONFIG_NOSYSTEM='1')
     done=0
-    for lang,name in changed[:MAX_COMMITS]:
+    # Ask git what is still uncommitted, so entries beyond MAX_COMMITS are picked up by the next run.
+    dirty=subprocess.run(['git','-C',str(base),'status','--porcelain','-z','--untracked-files=all','--','ledger'],capture_output=True,env=env).stdout.decode('utf8','replace')
+    paths={item[3:] for item in dirty.split('\0') if len(item)>3}
+    pending=[k for k in sorted(found) if any(p.startswith('ledger/'+k[0]+'/'+k[1]+'/') for p in paths)]
+    for lang,name in pending[:MAX_COMMITS]:
         e=found[(lang,name)]
         p='ledger/'+lang+'/'+name
         run=lambda *a: subprocess.run(['git','-C',str(base),*a],capture_output=True,env=env)

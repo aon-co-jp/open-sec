@@ -56,6 +56,24 @@ class Entries(unittest.TestCase):
             self.assertEqual(ledger.commit(base,found,changed),len(changed))
             msg=subprocess.run(['git','-C',td,'log','--format=%s'],capture_output=True,text=True).stdout.splitlines()
             self.assertIn('rlettre 0.11.26 (2026-01-01)',msg)
+    def test_entries_over_the_cap_are_committed_next_run(self):
+        found=ledger.entries(self.rows(),1767000000)
+        self.assertGreater(len(found),2)
+        old=ledger.MAX_COMMITS
+        ledger.MAX_COMMITS=2
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                base=Path(td)
+                subprocess.run(['git','init','-q','-b','main',td],check=True)
+                total=ledger.commit(base,found,ledger.write(base,found))
+                self.assertEqual(total,2)
+                for _ in range(len(found)):
+                    total+=ledger.commit(base,found,ledger.write(base,found))
+                self.assertEqual(total,len(found))
+                st=subprocess.run(['git','-C',td,'status','--porcelain'],capture_output=True,text=True).stdout
+                self.assertEqual(st,'')
+        finally:
+            ledger.MAX_COMMITS=old
 class Page(unittest.TestCase):
     def test_sort_by_language_and_github_link(self):
         html=render.render(AGG,dict(time=1767000000,rows=[]),{'lettre':1767225600})
