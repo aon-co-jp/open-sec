@@ -1,0 +1,20 @@
+# Daily: merge the findings into knowledge/digest.jsonl and commit when it changed.
+name: knowledge
+on:
+  schedule: [{cron: '40 20 * * *'}]   # 05:40 JST
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git clone -q --depth=1 https://github.com/aon-co-jp/pl2pl.git "$RUNNER_TEMP/pl2pl"
+      - run: python3 -m unittest -q test_knowledge_hub
+      - run: python3 knowledge_hub.py build --pl2pl "$RUNNER_TEMP/pl2pl/knowledge"
+      - run: |
+          git add knowledge
+          git diff --cached --quiet && exit 0
+          git -c user.name="MASAHIRO ISHIZUKA" -c user.email=norukia.jp@gmail.com commit -qm "knowledge: update digest"
+          git push -q

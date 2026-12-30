@@ -64,6 +64,9 @@ def main(log,folder=HERE,search=None):
             # reference links only for new, reproduced failures; results are untrusted text and are never executed
             if search and f['reproduced'] and f['error'] and not f['seen_before']:
                 f['refs']=[dict(title=h['title'],url=h['url']) for h in search(query_for(f['error']),3)]
+            if f['error']:  # what was learned before (shared digest)
+                from knowledge_hub import find
+                f['known']=[d['id'] for d in find(query_for(f['error']).split()[1:],limit=3)]
     append(log,entry)
     print('OK' if entry['ok'] else 'FAILED: '+', '.join(x['test'] for x in entry['failures']))
     return 0 if entry['ok'] else 1
